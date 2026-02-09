@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scope-matte-refiner"
+version = "0.1.0"
+description = "Refine coarse segmentation masks into production-quality alpha mattes using ViTMatte"
+requires-python = ">=3.12"
+dependencies = [
+    "transformers>=4.42.0",
+    "pillow",
+    "numpy",
+    "opencv-python-headless",
+]
+
+[project.entry-points.scope]
+scope-matte-refiner = "scope_matte_refiner.plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scope_matte_refiner"]
